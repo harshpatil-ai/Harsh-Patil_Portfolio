@@ -29,7 +29,7 @@ export function CppLogo({ className = 'w-6 h-6' }: { className?: string }) {
       />
       <path
         d="M18 16H21.5M19.75 14.25V17.75M23 16H26.5M24.75 14.25V17.75"
-        stroke="#F97316"
+        stroke="#2563EB"
         strokeWidth="2"
         strokeLinecap="round"
       />
@@ -48,12 +48,12 @@ export function PythonLogo({ className = 'w-6 h-6' }: { className?: string }) {
       />
       <path
         d="M16.2 28C20.7 28 20.4 26 20.4 26V23.4H15.9V22.5H22.4C22.4 22.5 26 22.9 26 17.9C26 12.9 22.9 13.1 22.9 13.1H21V15.6C21 15.6 21.1 18.7 18 18.7H13.6C13.6 18.7 11 18.7 11 21.2V25.5C11 25.5 10.6 28 16.2 28Z"
-        stroke="#F97316"
+        stroke="#2563EB"
         strokeWidth="2"
         strokeLinejoin="round"
       />
       <circle cx="13.8" cy="6.6" r="1" fill="currentColor" />
-      <circle cx="18.2" cy="25.4" r="1" fill="#F97316" />
+      <circle cx="18.2" cy="25.4" r="1" fill="#2563EB" />
     </svg>
   );
 }
@@ -61,7 +61,7 @@ export function PythonLogo({ className = 'w-6 h-6' }: { className?: string }) {
 export function ReactLogo({ className = 'w-6 h-6' }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
-      <circle cx="16" cy="16" r="2.4" fill="#F97316" />
+      <circle cx="16" cy="16" r="2.4" fill="#2563EB" />
       <ellipse
         cx="16"
         cy="16"
@@ -106,7 +106,7 @@ export function JavaScriptLogo({ className = 'w-6 h-6' }: { className?: string }
       />
       <path
         d="M14.5 14V21.2C14.5 22.8 13.5 23.6 12 23.6C11 23.6 10.3 23.2 9.8 22.6"
-        stroke="#F97316"
+        stroke="#2563EB"
         strokeWidth="2.1"
         strokeLinecap="round"
       />
@@ -165,7 +165,9 @@ export function SkillIcon({
   iconKey: string;
   className?: string;
 }) {
-  switch (iconKey) {
+  const key = iconKey.toLowerCase();
+  switch (key) {
+    case 'c++':
     case 'cpp':
       return <CppLogo className={className} />;
     case 'python':
@@ -174,14 +176,31 @@ export function SkillIcon({
       return <ReactLogo className={className} />;
     case 'javascript':
       return <JavaScriptLogo className={className} />;
+    case 'typescript':
+      return <Code2 className={className} />;
+    case 'html':
+    case 'css':
+      return <Sparkles className={className} />;
+    case 'vite':
+      return <Cpu className={className} />;
+    case 'flask':
+    case 'fastapi':
+    case 'sqlite':
+      return <Cpu className={className} />;
+    case 'git':
     case 'github':
       return <GitBranch className={className} />;
+    case 'data structures and algorithms':
+    case 'problem solving':
+      return <Code2 className={className} />;
+    case 'team collaboration':
+      return <MessageSquareText className={className} />;
     case 'ai':
       return <Sparkles className={className} />;
     case 'iiot':
       return <Cpu className={className} />;
     default:
-      return <MessageSquareText className={className} />;
+      return <Code2 className={className} />;
   }
 }
 

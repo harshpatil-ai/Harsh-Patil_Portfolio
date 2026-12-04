@@ -1,10 +1,8 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Fraunces", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -12,10 +10,14 @@
   html {
     font-family: var(--font-sans);
     overflow-x: hidden;
+    background-color: #F4F7FA;
+    color: #102A43;
   }
 
   body {
     overflow-x: hidden;
+    background-color: #F4F7FA;
+    color: #102A43;
   }
 
   h1, h2, h3, h4 {
@@ -24,95 +26,12 @@
   }
 }
 
-/* Subtle 3D perspective lift for Bento cards */
-.bento-3d-card {
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  transform-style: preserve-3d;
-}
-
-.bento-3d-card:hover {
-  transform: translateY(-4px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bento-3d-card:hover {
-    transform: none;
-  }
-}
-
-/* Smooth GPU-composited orbit animations */
-@keyframes orbit-cw {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbit-ccw {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes float-particle {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translateY(-14px) scale(1.15);
-    opacity: 0.85;
-  }
-}
-
-.animate-orbit-cw {
-  animation: orbit-cw 28s linear infinite;
-}
-
-.animate-orbit-ccw {
-  animation: orbit-ccw 28s linear infinite;
-}
-
-.animate-orbit-slow-cw {
-  animation: orbit-cw 42s linear infinite;
-}
-
-.animate-orbit-slow-ccw {
-  animation: orbit-ccw 42s linear infinite;
-}
-
-.animate-float-particle {
-  animation: float-particle 5.5s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-orbit-cw,
-  .animate-orbit-ccw,
-  .animate-orbit-slow-cw,
-  .animate-orbit-slow-ccw,
-  .animate-float-particle {
-    animation: none;
-  }
-}
-
-/* Futuristic AI background mesh */
-.bg-cyber-grid {
+/* Subtle corporate blueprint grid backdrop */
+.bg-corporate-grid {
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(168, 85, 247, 0.08) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
-/* Chamfered polygon frame for Futuristic AI theme */
-.clip-chamfer {
-  clip-path: polygon(12% 0%, 88% 0%, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0% 88%, 0% 12%);
+    linear-gradient(to right, rgba(16, 42, 67, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 42, 67, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 /* Official Google Sign-In Material Button Styling */
@@ -123,21 +42,21 @@
   -webkit-appearance: none;
   background-color: #ffffff;
   background-image: none;
-  border: 1px solid #747775;
-  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
   box-sizing: border-box;
-  color: #1f1f1f;
+  color: #102A43;
   cursor: pointer;
   font-family: "DM Sans", Roboto, arial, sans-serif;
   font-size: 14px;
   height: 40px;
-  letter-spacing: 0.25px;
+  letter-spacing: 0.15px;
   outline: none;
   overflow: hidden;
-  padding: 0 12px;
+  padding: 0 14px;
   position: relative;
   text-align: center;
-  transition: background-color 0.218s, border-color 0.218s, box-shadow 0.218s;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
   vertical-align: middle;
   white-space: nowrap;
   width: auto;
@@ -146,10 +65,10 @@
 }
 
 .gsi-material-button .gsi-material-button-icon {
-  height: 20px;
-  margin-right: 12px;
-  min-width: 20px;
-  width: 20px;
+  height: 18px;
+  margin-right: 10px;
+  min-width: 18px;
+  width: 18px;
 }
 
 .gsi-material-button .gsi-material-button-content-wrapper {
@@ -165,14 +84,14 @@
 
 .gsi-material-button .gsi-material-button-contents {
   flex-grow: 1;
-  font-weight: 500;
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   vertical-align: top;
 }
 
 .gsi-material-button .gsi-material-button-state {
-  transition: opacity 0.218s;
+  transition: opacity 0.2s;
   bottom: 0;
   left: 0;
   opacity: 0;
@@ -183,20 +102,15 @@
 
 .gsi-material-button:disabled {
   cursor: default;
-  background-color: #ffffff61;
-  border-color: #1f1f1f1f;
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
 }
 
 .gsi-material-button:not(:disabled):hover {
-  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  box-shadow: 0 2px 6px rgba(16, 42, 67, 0.12);
 }
 
 .gsi-material-button:not(:disabled):hover .gsi-material-button-state {
-  background-color: #303030;
-  opacity: 0.08;
-}
-
-.gsi-material-button:not(:disabled):active .gsi-material-button-state {
-  background-color: #303030;
-  opacity: 0.12;
+  background-color: #102A43;
+  opacity: 0.05;
 }

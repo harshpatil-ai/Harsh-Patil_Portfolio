@@ -1,333 +1,181 @@
-import React, { useEffect, useState } from 'react';
-import { Loader2, Maximize2, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import { FileText, Loader2 } from 'lucide-react';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
 
-function isPdfMagicBytes(buffer: ArrayBuffer): boolean {
-  if (buffer.byteLength < 5) return false;
-  const bytes = new Uint8Array(buffer.slice(0, 5));
-  return (
-    bytes[0] === 0x25 &&
-    bytes[1] === 0x50 &&
-    bytes[2] === 0x44 &&
-    bytes[3] === 0x46 &&
-    bytes[4] === 0x2d
-  );
-}
-
-interface RenderedPage {
-  pageNumber: number;
-  width: number;
-  height: number;
-  dataUrl: string;
-}
-
-async function fetchPdfBuffer(url: string): Promise<ArrayBuffer> {
-  const res = url.startsWith('blob:')
-    ? await fetch(url)
-    : await fetch(url, {
-        cache: 'no-store',
-        credentials: 'same-origin',
-      });
-  if (!res.ok) {
-    throw new Error(`Could not fetch PDF (${res.status}).`);
-  }
-  const buffer = await res.arrayBuffer();
-  if (!isPdfMagicBytes(buffer)) {
-    throw new Error('The loaded file is not a valid PDF document.');
-  }
-  return buffer;
-}
-
-export const PdfCanvasViewer: React.FC<{
+export const PdfThumbnail: React.FC<{
   url: string;
   title: string;
-}> = ({ url, title }) => {
-  const [pages, setPages] = useState<RenderedPage[]>([]);
-  const [numPages, setNumPages] = useState(0);
-  const [zoom, setZoom] = useState(1);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  className?: string;
+}> = ({ url, title, className = '' }) => {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setError(null);
-    setPages([]);
-    setNumPages(0);
-    setZoom(1);
+    let renderTask: { cancel: () => void } | null = null;
 
-    async function loadAndRender() {
-      let loadingTask: pdfjsLib.PDFDocumentLoadingTask | null = null;
-      let pdfDoc: pdfjsLib.PDFDocumentProxy | null = null;
+    const loadThumbnail = async () => {
       try {
-        const buffer = await fetchPdfBuffer(url);
+        setStatus('loading');
+        const loadingTask = pdfjsLib.getDocument({ url });
+        const pdf = await loadingTask.promise;
         if (cancelled) return;
 
-        loadingTask = pdfjsLib.getDocument({
-          data: new Uint8Array(buffer),
+        const page = await pdf.getPage(1);
+        if (cancelled) return;
+
+        const viewport = page.getViewport({ scale: 0.9 });
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        const task = page.render({
+          canvasContext: ctx,
+          canvas,
+          viewport,
         });
-        pdfDoc = await loadingTask.promise;
-        if (cancelled) return;
-
-        setNumPages(pdfDoc.numPages);
-        const rendered: RenderedPage[] = [];
-        // Render at ultra-crisp HiDPI resolution (minimum 2.8x base scale)
-        const dpr = Math.max(2.8, Math.min(3.6, (window.devicePixelRatio || 1) * 2.4));
-
-        for (let pageNo = 1; pageNo <= pdfDoc.numPages; pageNo++) {
-          if (cancelled) return;
-          const page = await pdfDoc.getPage(pageNo);
-          const baseViewport = page.getViewport({ scale: 1 });
-          const targetCssWidth = Math.min(920, Math.max(760, baseViewport.width * 1.35));
-          const cssScale = targetCssWidth / baseViewport.width;
-          const renderViewport = page.getViewport({ scale: cssScale * (dpr / 1.35) });
-
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.ceil(renderViewport.width);
-          canvas.height = Math.ceil(renderViewport.height);
-          const ctx = canvas.getContext('2d', { alpha: false });
-          if (!ctx) continue;
-
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = 'high';
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          await page.render({
-            canvasContext: ctx,
-            viewport: renderViewport,
-            canvas,
-          }).promise;
-
-          rendered.push({
-            pageNumber: pageNo,
-            width: Math.round(baseViewport.width * cssScale),
-            height: Math.round(baseViewport.height * cssScale),
-            dataUrl: canvas.toDataURL('image/png'),
-          });
-
-          if (!cancelled) {
-            setPages([...rendered]);
-          }
-        }
-      } catch (err: unknown) {
+        renderTask = task;
+        await task.promise;
         if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : 'Unable to render PDF preview.'
-          );
+          setStatus('ready');
         }
-      } finally {
-        if (pdfDoc) {
-          void pdfDoc.cleanup();
-        }
-        if (loadingTask) {
-          void loadingTask.destroy();
-        }
+      } catch {
         if (!cancelled) {
-          setLoading(false);
+          setStatus('error');
         }
       }
-    }
+    };
 
-    void loadAndRender();
-
+    void loadThumbnail();
     return () => {
       cancelled = true;
+      renderTask?.cancel();
     };
   }, [url]);
 
   return (
-    <div className="w-full flex flex-col items-center gap-4">
-      {/* Toolbar */}
-      <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 w-full max-w-4xl px-4 py-2.5 rounded-xl bg-[#1F0B3F]/95 border border-white/15 backdrop-blur-md text-xs text-purple-100 shadow-lg">
-        <span className="font-mono tracking-wide">
-          {loading && pages.length === 0
-            ? 'Rendering Ultra-HD PDF...'
-            : `${numPages} ${numPages === 1 ? 'Page' : 'Pages'} · High Clarity`}
-        </span>
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setZoom((z) => Math.max(0.65, +(z - 0.15).toFixed(2)))}
-            aria-label="Zoom out"
-            className="p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
-          >
-            <ZoomOut className="w-4 h-4" />
-          </button>
-          <span className="font-mono min-w-[50px] text-center font-semibold">
-            {Math.round(zoom * 100)}%
-          </span>
-          <button
-            type="button"
-            onClick={() => setZoom((z) => Math.min(2, +(z + 0.15).toFixed(2)))}
-            aria-label="Zoom in"
-            className="p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
-          >
-            <ZoomIn className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setZoom(1)}
-            aria-label="Reset zoom"
-            title="Reset zoom to 100%"
-            className="p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-          </button>
+    <div
+      className={`relative w-full h-full bg-[#F4F7FA] flex items-center justify-center overflow-hidden ${className}`}
+    >
+      <canvas
+        ref={canvasRef}
+        aria-label={`${title} document preview`}
+        className={`w-full h-full object-cover object-top transition-opacity duration-300 ${
+          status === 'ready' ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+      {status === 'loading' && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-[#486581]">
+          <Loader2 className="w-5 h-5 animate-spin text-[#2563EB]" />
+          <span className="text-[11px] font-medium">Rendering preview</span>
         </div>
-      </div>
-
-      {/* Pages */}
-      {error ? (
-        <div className="py-12 px-4 text-center text-sm text-red-200 max-w-md">
-          {error}
-        </div>
-      ) : loading && pages.length === 0 ? (
-        <div className="py-16 flex flex-col items-center gap-3 text-purple-200 text-sm">
-          <Loader2 className="w-6 h-6 animate-spin text-amber-300" />
-          <span>Rendering {title}...</span>
-        </div>
-      ) : (
-        <div className="w-full flex flex-col items-center gap-5 pb-3">
-          {pages.map((page) => (
-            <div
-              key={page.pageNumber}
-              style={{
-                width: `${Math.round(zoom * 100)}%`,
-                maxWidth: `${Math.round(page.width * zoom)}px`,
-              }}
-              className="w-full rounded-xl overflow-hidden bg-white shadow-[0_24px_70px_-15px_rgba(0,0,0,0.75)] ring-1 ring-white/20"
-            >
-              <img
-                src={page.dataUrl}
-                alt={`${title} — Page ${page.pageNumber}`}
-                className="w-full h-auto block select-none"
-              />
-            </div>
-          ))}
+      )}
+      {status === 'error' && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center text-[#102A43]">
+          <FileText className="w-7 h-7 text-[#2563EB]" />
+          <span className="text-xs font-semibold line-clamp-2">{title}</span>
         </div>
       )}
     </div>
   );
 };
 
-/* Crisp single-page preview card thumbnail for the Resume section */
-export const PdfFirstPageCard: React.FC<{
+export const PdfFullViewer: React.FC<{
   url: string;
   title: string;
-  onExpandClick?: () => void;
-  dark?: boolean;
-}> = ({ url, title, onExpandClick, dark = false }) => {
-  const [previewSrc, setPreviewSrc] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+}> = ({ url, title }) => {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [pageCount, setPageCount] = useState(1);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setPreviewSrc(null);
 
-    async function renderFirstPage() {
-      let loadingTask: pdfjsLib.PDFDocumentLoadingTask | null = null;
-      let pdfDoc: pdfjsLib.PDFDocumentProxy | null = null;
+    const renderAllPages = async () => {
       try {
-        const buffer = await fetchPdfBuffer(url);
+        setStatus('loading');
+        const loadingTask = pdfjsLib.getDocument({ url });
+        const pdf = await loadingTask.promise;
         if (cancelled) return;
 
-        loadingTask = pdfjsLib.getDocument({
-          data: new Uint8Array(buffer),
-        });
-        pdfDoc = await loadingTask.promise;
-        if (cancelled) return;
+        setPageCount(pdf.numPages);
+        const container = containerRef.current;
+        if (!container) return;
+        container.innerHTML = '';
 
-        const page = await pdfDoc.getPage(1);
-        const baseViewport = page.getViewport({ scale: 1 });
-        const targetWidth = 960;
-        const viewport = page.getViewport({
-          scale: targetWidth / baseViewport.width,
-        });
+        const pagesToRender = Math.min(pdf.numPages, 4);
+        for (let pageNum = 1; pageNum <= pagesToRender; pageNum++) {
+          const page = await pdf.getPage(pageNum);
+          if (cancelled) return;
 
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.ceil(viewport.width);
-        canvas.height = Math.ceil(viewport.height);
-        const ctx = canvas.getContext('2d', { alpha: false });
-        if (!ctx) return;
+          const viewport = page.getViewport({ scale: 1.5 });
+          const canvas = document.createElement('canvas');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          canvas.className =
+            'w-full h-auto rounded-lg border border-[#D9E2EC] bg-white shadow-sm';
+          canvas.setAttribute('aria-label', `${title} page ${pageNum}`);
 
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+          const ctx = canvas.getContext('2d');
+          if (!ctx) continue;
 
-        await page.render({
-          canvasContext: ctx,
-          viewport,
-          canvas,
-        }).promise;
+          await page.render({ canvasContext: ctx, canvas, viewport }).promise;
+          if (cancelled) return;
+          container.appendChild(canvas);
+        }
 
         if (!cancelled) {
-          setPreviewSrc(canvas.toDataURL('image/png'));
+          setStatus('ready');
         }
       } catch {
-        // Silent fallback handled by caller/placeholder
-      } finally {
-        if (pdfDoc) {
-          void pdfDoc.cleanup();
-        }
-        if (loadingTask) {
-          void loadingTask.destroy();
-        }
         if (!cancelled) {
-          setLoading(false);
+          setStatus('error');
         }
       }
-    }
+    };
 
-    void renderFirstPage();
+    void renderAllPages();
     return () => {
       cancelled = true;
     };
-  }, [url]);
+  }, [url, title]);
 
   return (
-    <button
-      type="button"
-      onClick={onExpandClick}
-      className={`group relative w-full text-left rounded-2xl overflow-hidden border transition-all cursor-pointer ${
-        dark
-          ? 'bg-white/5 border-white/15 hover:border-amber-300/60 shadow-2xl'
-          : 'bg-white border-slate-200 hover:border-slate-400 shadow-lg hover:shadow-xl'
-      }`}
-    >
-      <div className="relative aspect-[1/1.26] max-h-[380px] w-full overflow-hidden bg-white">
-        {loading ? (
-          <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-slate-500 bg-slate-50 text-xs">
-            <Loader2 className="w-5 h-5 animate-spin text-[#EA580C]" />
-            <span>Loading clear resume preview...</span>
-          </div>
-        ) : previewSrc ? (
-          <img
-            src={previewSrc}
-            alt={title}
-            className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-xs text-slate-500 bg-slate-50 p-6 text-center">
-            Click to view full resume PDF
-          </div>
-        )}
-
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent px-4 py-3 flex items-center justify-between text-white">
-          <span className="text-xs font-semibold">
-            Live Resume Preview
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-[#EA580C] px-2.5 py-1 rounded-lg">
-            <Maximize2 className="w-3 h-3" />
-            <span>Expand Clear View</span>
-          </span>
+    <div className="relative w-full space-y-4">
+      {status === 'loading' && (
+        <div className="py-16 flex flex-col items-center justify-center gap-3 text-[#486581]">
+          <Loader2 className="w-6 h-6 animate-spin text-[#2563EB]" />
+          <p className="text-xs font-medium">Loading document pages...</p>
         </div>
-      </div>
-    </button>
+      )}
+
+      {status === 'error' && (
+        <div className="py-12 px-6 rounded-xl border border-[#D9E2EC] bg-[#F4F7FA] text-center space-y-2">
+          <FileText className="w-8 h-8 text-[#2563EB] mx-auto" />
+          <p className="text-sm font-semibold text-[#102A43]">{title}</p>
+          <p className="text-xs text-[#486581]">
+            Inline preview is unavailable in this view. Use the download button above to open the PDF file directly.
+          </p>
+        </div>
+      )}
+
+      <div
+        ref={containerRef}
+        className={`space-y-4 ${status === 'ready' ? 'block' : 'hidden'}`}
+      />
+
+      {status === 'ready' && pageCount > 1 && (
+        <p className="text-[11px] font-mono text-center text-[#486581]">
+          Showing {Math.min(pageCount, 4)} of {pageCount} pages
+        </p>
+      )}
+    </div>
   );
 };

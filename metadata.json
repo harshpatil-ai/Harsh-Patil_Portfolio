@@ -1,8 +1,6 @@
 {
-  "name": "Harsh Patil — Engineering & AI Portfolio",
-  "description": "Personal portfolio of Harsh Pramod Patil showcasing AI, Full-Stack Web, C/C++, Python, Industrial Automation, verified credentials, Google Contacts integration, and Gemini voice narration.",
+  "name": "Harsh Pramod Patil — Corporate Professional Portfolio | DYPCOEI Incubation Centre",
+  "description": "Corporate Professional multi-page developer portfolio of Harsh Pramod Patil built under the DYPCOEI Incubation Centre Mentorship Program for my-profile.in.",
   "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": []
 }
