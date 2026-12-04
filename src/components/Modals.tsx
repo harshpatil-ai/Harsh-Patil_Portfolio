@@ -6,7 +6,6 @@ import {
   Download,
   ExternalLink,
   Mail,
-  ShieldCheck,
   X,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -16,7 +15,6 @@ import {
   type GalleryItem,
   type ProjectItem,
 } from '../data/portfolioData';
-import { INCUBATION_CENTRE_CONFIG } from '../config/siteConfig';
 import { PdfFullViewer } from './PdfCanvasViewer';
 
 /* 1. Project Case Study Modal */
@@ -40,7 +38,7 @@ export const ProjectDetailModal: React.FC<{
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1F33]/75 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#020B12]/80 backdrop-blur-xs p-4"
           onClick={onClose}
         >
           <motion.div
@@ -52,26 +50,26 @@ export const ProjectDetailModal: React.FC<{
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            className="w-full max-w-2xl rounded-2xl bg-white text-[#102A43] border border-[#D9E2EC] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+            className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#061C26] text-slate-900 dark:text-white border border-slate-200 dark:border-teal-400/25 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
           >
-            <div className="relative h-56 sm:h-64 bg-[#0B1F33] shrink-0">
+            <div className="relative h-56 sm:h-64 bg-[#03121A] shrink-0">
               <img
                 src={project.imageUrl}
                 alt={project.imageAlt}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/85 via-[#0B1F33]/25 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#020B12]/90 via-[#020B12]/30 to-transparent" />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close project details"
-                className="absolute top-4 right-4 p-2 rounded-lg bg-[#0B1F33]/80 hover:bg-[#0B1F33] text-white transition-colors cursor-pointer"
+                className="absolute top-4 right-4 p-2 rounded-xl bg-[#03121A]/85 hover:bg-[#061C26] text-white border border-teal-400/25 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
               <div className="absolute bottom-4 left-6 right-6 text-white">
-                <p className="text-xs font-mono text-blue-200">
+                <p className="text-xs font-mono text-teal-300">
                   {project.type} <span aria-hidden="true">·</span> {project.status}
                 </p>
                 <h3
@@ -85,26 +83,29 @@ export const ProjectDetailModal: React.FC<{
 
             <div className="p-6 sm:p-8 space-y-5 overflow-y-auto">
               <div className="space-y-2">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-[#486581]">
+                <h4 className="text-xs font-mono uppercase tracking-wider text-teal-600 dark:text-teal-300">
                   Overview
                 </h4>
-                <p className="text-sm text-[#334E68] leading-relaxed">
+                <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                   {project.description}
                 </p>
               </div>
 
               <div className="space-y-2">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-[#486581]">
+                <h4 className="text-xs font-mono uppercase tracking-wider text-teal-600 dark:text-teal-300">
                   Technical Architecture
                 </h4>
-                <p className="text-sm text-[#334E68] leading-relaxed">
+                <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                   {project.architectureSummary}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#E2E8F0]">
-                <p className="text-xs font-mono text-[#486581]">
-                  Stack: <span className="text-[#102A43] font-medium">{project.technologies.join(' · ')}</span>
+              <div className="pt-3 border-t border-slate-200 dark:border-teal-400/15">
+                <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                  Stack:{' '}
+                  <span className="text-slate-900 dark:text-teal-200 font-medium">
+                    {project.technologies.join(' · ')}
+                  </span>
                 </p>
               </div>
 
@@ -114,7 +115,7 @@ export const ProjectDetailModal: React.FC<{
                     href={project.liveDemoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 dark:bg-[#14B8A6] dark:hover:bg-[#0D9488] text-white dark:text-[#02121A] text-xs font-bold transition-colors whitespace-nowrap"
                   >
                     <span>Open Live Demo</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -126,7 +127,7 @@ export const ProjectDetailModal: React.FC<{
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#CBD5E1] bg-white hover:bg-[#F4F7FA] text-[#102A43] text-xs font-semibold transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-teal-400/25 bg-white dark:bg-[#03121A] hover:bg-slate-50 dark:hover:bg-teal-400/10 text-slate-900 dark:text-white text-xs font-semibold transition-colors whitespace-nowrap"
                   >
                     <span>View GitHub Repository</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -162,7 +163,7 @@ export const CertificatePreviewModal: React.FC<{
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1F33]/80 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#020B12]/80 backdrop-blur-xs p-4"
           onClick={onClose}
         >
           <motion.div
@@ -174,11 +175,11 @@ export const CertificatePreviewModal: React.FC<{
             role="dialog"
             aria-modal="true"
             aria-labelledby="cert-modal-title"
-            className="w-full max-w-4xl max-h-[92vh] rounded-2xl bg-white text-[#102A43] border border-[#D9E2EC] shadow-2xl overflow-hidden flex flex-col"
+            className="w-full max-w-4xl max-h-[92vh] rounded-2xl bg-white dark:bg-[#061C26] text-slate-900 dark:text-white border border-slate-200 dark:border-teal-400/25 shadow-2xl overflow-hidden flex flex-col"
           >
-            <div className="px-6 py-4 bg-[#102A43] text-white flex items-center justify-between gap-4 shrink-0">
+            <div className="px-6 py-4 bg-[#03121A] text-white border-b border-teal-400/15 flex items-center justify-between gap-4 shrink-0">
               <div className="min-w-0">
-                <p className="text-[11px] font-mono text-blue-200 truncate">
+                <p className="text-[11px] font-mono text-teal-300 truncate">
                   {certificate.issuer} · {certificate.category}
                 </p>
                 <h3
@@ -193,7 +194,7 @@ export const CertificatePreviewModal: React.FC<{
                 <a
                   href={certificate.fileUrl}
                   download={certificate.downloadName}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#14B8A6] hover:bg-[#0D9488] text-[#02121A] text-xs font-bold transition-colors whitespace-nowrap"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Download</span>
@@ -202,16 +203,16 @@ export const CertificatePreviewModal: React.FC<{
                   type="button"
                   onClick={onClose}
                   aria-label="Close certificate preview"
-                  className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
 
-            <div className="p-5 sm:p-6 bg-[#F4F7FA] overflow-y-auto flex-1">
+            <div className="p-5 sm:p-6 bg-slate-100 dark:bg-[#020B12] overflow-y-auto flex-1">
               {certificate.fileType === 'image' ? (
-                <div className="flex items-center justify-center bg-white rounded-xl border border-[#D9E2EC] p-4 overflow-hidden">
+                <div className="flex items-center justify-center bg-white dark:bg-[#04141D] rounded-xl border border-slate-200 dark:border-teal-400/20 p-4 overflow-hidden">
                   <img
                     src={certificate.fileUrl}
                     alt={`${certificate.title} certificate`}
@@ -232,13 +233,13 @@ export const CertificatePreviewModal: React.FC<{
               )}
             </div>
 
-            <div className="px-6 py-3 bg-white border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#486581] shrink-0">
+            <div className="px-6 py-3 bg-white dark:bg-[#061C26] border-t border-slate-200 dark:border-teal-400/15 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 shrink-0">
               <span>{certificate.credentialDetail}</span>
               <a
                 href={certificate.fileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[#2563EB] font-semibold hover:underline"
+                className="inline-flex items-center gap-1 text-teal-600 dark:text-teal-300 font-semibold hover:underline"
               >
                 <span>Open Original File</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -282,7 +283,7 @@ export const GalleryLightboxModal: React.FC<{
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1F33]/85 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#020B12]/85 backdrop-blur-xs p-4"
           onClick={() => onSelectIndex(null)}
         >
           <motion.div
@@ -294,11 +295,11 @@ export const GalleryLightboxModal: React.FC<{
             role="dialog"
             aria-modal="true"
             aria-label={currentItem.title}
-            className="w-full max-w-4xl max-h-[92vh] rounded-2xl bg-white text-[#102A43] border border-[#D9E2EC] shadow-2xl overflow-hidden flex flex-col"
+            className="w-full max-w-4xl max-h-[92vh] rounded-2xl bg-white dark:bg-[#061C26] text-slate-900 dark:text-white border border-slate-200 dark:border-teal-400/25 shadow-2xl overflow-hidden flex flex-col"
           >
-            <div className="px-6 py-4 bg-[#102A43] text-white flex items-center justify-between gap-4 shrink-0">
+            <div className="px-6 py-4 bg-[#03121A] text-white border-b border-teal-400/15 flex items-center justify-between gap-4 shrink-0">
               <div className="min-w-0">
-                <p className="text-[11px] font-mono text-blue-200 truncate">
+                <p className="text-[11px] font-mono text-teal-300 truncate">
                   {currentItem.category} · {activeIndex + 1} / {items.length}
                 </p>
                 <h3 className="font-display text-base sm:text-lg font-bold truncate">
@@ -313,7 +314,7 @@ export const GalleryLightboxModal: React.FC<{
                     onSelectIndex((activeIndex - 1 + items.length) % items.length)
                   }
                   aria-label="Previous gallery item"
-                  className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -321,7 +322,7 @@ export const GalleryLightboxModal: React.FC<{
                   type="button"
                   onClick={() => onSelectIndex((activeIndex + 1) % items.length)}
                   aria-label="Next gallery item"
-                  className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -329,16 +330,16 @@ export const GalleryLightboxModal: React.FC<{
                   type="button"
                   onClick={() => onSelectIndex(null)}
                   aria-label="Close gallery preview"
-                  className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
 
-            <div className="p-5 sm:p-6 bg-[#F4F7FA] overflow-y-auto flex-1">
+            <div className="p-5 sm:p-6 bg-slate-100 dark:bg-[#020B12] overflow-y-auto flex-1">
               {currentItem.mediaType === 'image' ? (
-                <div className="bg-white rounded-xl border border-[#D9E2EC] p-3 flex items-center justify-center overflow-hidden">
+                <div className="bg-white dark:bg-[#04141D] rounded-xl border border-slate-200 dark:border-teal-400/20 p-3 flex items-center justify-center overflow-hidden">
                   <img
                     src={currentItem.src}
                     alt={currentItem.title}
@@ -356,14 +357,14 @@ export const GalleryLightboxModal: React.FC<{
               )}
             </div>
 
-            <div className="px-6 py-3.5 bg-white border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#486581] shrink-0">
+            <div className="px-6 py-3.5 bg-white dark:bg-[#061C26] border-t border-slate-200 dark:border-teal-400/15 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 shrink-0">
               <span>{currentItem.subtitle}</span>
               <div className="flex items-center gap-3">
                 {currentItem.downloadName && (
                   <a
                     href={currentItem.src}
                     download={currentItem.downloadName}
-                    className="inline-flex items-center gap-1.5 text-[#2563EB] font-semibold hover:underline"
+                    className="inline-flex items-center gap-1.5 text-teal-600 dark:text-teal-300 font-semibold hover:underline"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download File</span>
@@ -374,7 +375,7 @@ export const GalleryLightboxModal: React.FC<{
                     href={currentItem.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[#2563EB] font-semibold hover:underline"
+                    className="inline-flex items-center gap-1.5 text-teal-600 dark:text-teal-300 font-semibold hover:underline"
                   >
                     <span>Open Project</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -410,7 +411,7 @@ export const ResumePreviewModal: React.FC<{
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1F33]/80 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#020B12]/80 backdrop-blur-xs p-4"
           onClick={onClose}
         >
           <motion.div
@@ -422,11 +423,11 @@ export const ResumePreviewModal: React.FC<{
             role="dialog"
             aria-modal="true"
             aria-labelledby="resume-modal-title"
-            className="w-full max-w-4xl max-h-[92vh] rounded-2xl bg-white text-[#102A43] border border-[#D9E2EC] shadow-2xl overflow-hidden flex flex-col"
+            className="w-full max-w-4xl max-h-[92vh] rounded-2xl bg-white dark:bg-[#061C26] text-slate-900 dark:text-white border border-slate-200 dark:border-teal-400/25 shadow-2xl overflow-hidden flex flex-col"
           >
-            <div className="px-6 py-4 bg-[#102A43] text-white flex items-center justify-between gap-4 shrink-0">
+            <div className="px-6 py-4 bg-[#03121A] text-white border-b border-teal-400/15 flex items-center justify-between gap-4 shrink-0">
               <div>
-                <p className="text-[11px] font-mono text-blue-200">
+                <p className="text-[11px] font-mono text-teal-300">
                   Curriculum Vitae · {HARSH_PROFILE.resumeFilename}
                 </p>
                 <h3 id="resume-modal-title" className="font-display text-lg font-bold">
@@ -438,7 +439,7 @@ export const ResumePreviewModal: React.FC<{
                 <a
                   href={`${HARSH_PROFILE.resumeUrl}?download=1`}
                   download={HARSH_PROFILE.resumeFilename}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#14B8A6] hover:bg-[#0D9488] text-[#02121A] text-xs font-bold transition-colors whitespace-nowrap"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download PDF</span>
@@ -447,14 +448,14 @@ export const ResumePreviewModal: React.FC<{
                   type="button"
                   onClick={onClose}
                   aria-label="Close resume preview"
-                  className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
 
-            <div className="p-5 sm:p-6 bg-[#F4F7FA] overflow-y-auto flex-1">
+            <div className="p-5 sm:p-6 bg-slate-100 dark:bg-[#020B12] overflow-y-auto flex-1">
               <PdfFullViewer
                 url={HARSH_PROFILE.resumeUrl}
                 title={`${HARSH_PROFILE.fullName} Resume`}
@@ -467,74 +468,7 @@ export const ResumePreviewModal: React.FC<{
   );
 };
 
-/* 5. Incubation Centre URL Notice Modal (Only shown while URL is pending) */
-export const IncubationUrlNoticeModal: React.FC<{
-  isOpen: boolean;
-  onClose: () => void;
-}> = ({ isOpen, onClose }) => {
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1F33]/75 backdrop-blur-xs p-4"
-          onClick={onClose}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
-            onClick={(e) => e.stopPropagation()}
-            role="dialog"
-            aria-modal="true"
-            className="w-full max-w-md rounded-2xl bg-white text-[#102A43] border border-[#D9E2EC] p-6 shadow-2xl space-y-4"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="w-10 h-10 rounded-xl bg-[#102A43] text-white flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-5 h-5 text-blue-300" />
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close notice"
-                className="p-1.5 rounded-lg text-[#486581] hover:bg-[#F4F7FA] cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <h3 className="font-display text-lg font-bold">
-              {INCUBATION_CENTRE_CONFIG.creditText}
-            </h3>
-            <p className="text-sm text-[#334E68] leading-relaxed">
-              The official DYPCOEI Incubation Centre website URL has not been configured yet. Set{' '}
-              <code className="font-mono text-xs bg-[#F4F7FA] px-1.5 py-0.5 rounded border border-[#D9E2EC]">
-                officialWebsiteUrl
-              </code>{' '}
-              in{' '}
-              <code className="font-mono text-xs bg-[#F4F7FA] px-1.5 py-0.5 rounded border border-[#D9E2EC]">
-                src/config/siteConfig.ts
-              </code>{' '}
-              (or <code className="font-mono text-xs">VITE_DYPCOEI_IC_URL</code>) so this credit opens the verified website in a new browser tab.
-            </p>
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-4 py-2 rounded-lg bg-[#102A43] hover:bg-[#0B1F33] text-white text-xs font-semibold cursor-pointer"
-              >
-                Understood
-              </button>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
-
-/* 6. Mandatory Confirmation Dialog before saving contact to Google Contacts */
+/* 5. Confirmation Dialog before saving contact to Google Contacts */
 export const SaveContactConfirmModal: React.FC<{
   isOpen: boolean;
   isSaving: boolean;
@@ -548,7 +482,7 @@ export const SaveContactConfirmModal: React.FC<{
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1F33]/75 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#020B12]/80 backdrop-blur-xs p-4"
           onClick={onCancel}
         >
           <motion.div
@@ -560,17 +494,17 @@ export const SaveContactConfirmModal: React.FC<{
             role="dialog"
             aria-modal="true"
             aria-labelledby="save-contact-title"
-            className="w-full max-w-md rounded-2xl bg-white text-[#102A43] border border-[#D9E2EC] p-6 shadow-2xl"
+            className="w-full max-w-md rounded-2xl bg-white dark:bg-[#061C26] text-slate-900 dark:text-white border border-slate-200 dark:border-teal-400/25 p-6 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4">
-              <div className="w-11 h-11 rounded-xl bg-[#102A43] text-white flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-600 dark:text-teal-300 flex items-center justify-center shrink-0">
                 <Award className="w-5 h-5" />
               </div>
               <button
                 type="button"
                 onClick={onCancel}
                 aria-label="Cancel saving contact"
-                className="p-2 rounded-lg text-[#486581] hover:text-[#102A43] hover:bg-[#F4F7FA] transition-colors cursor-pointer"
+                className="p-2 rounded-xl text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -578,16 +512,16 @@ export const SaveContactConfirmModal: React.FC<{
 
             <h3
               id="save-contact-title"
-              className="font-display text-lg font-bold text-[#102A43] mt-4"
+              className="font-display text-lg font-bold text-slate-900 dark:text-white mt-4"
             >
               Add Harsh Patil to your Google Contacts?
             </h3>
-            <p className="text-sm text-[#486581] mt-2 leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
               Confirm to create a new contact entry in your Google Contacts address book with these details:
             </p>
 
-            <div className="mt-4 rounded-xl bg-[#F4F7FA] border border-[#D9E2EC] p-4 space-y-1 text-xs text-[#334E68]">
-              <p className="font-bold text-sm text-[#102A43]">
+            <div className="mt-4 rounded-xl bg-slate-50 dark:bg-[#03121A] border border-slate-200 dark:border-teal-400/20 p-4 space-y-1 text-xs text-slate-700 dark:text-slate-300">
+              <p className="font-bold text-sm text-slate-900 dark:text-white">
                 {HARSH_PROFILE.fullName}
               </p>
               <p>{HARSH_PROFILE.email}</p>
@@ -601,7 +535,7 @@ export const SaveContactConfirmModal: React.FC<{
                 type="button"
                 onClick={onCancel}
                 disabled={isSaving}
-                className="px-4 py-2.5 rounded-lg border border-[#CBD5E1] text-xs font-semibold text-[#334E68] hover:bg-[#F4F7FA] transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-teal-400/25 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -609,7 +543,7 @@ export const SaveContactConfirmModal: React.FC<{
                 type="button"
                 onClick={onConfirm}
                 disabled={isSaving}
-                className="px-5 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors disabled:opacity-60 cursor-pointer inline-flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 dark:bg-[#14B8A6] dark:hover:bg-[#0D9488] text-white dark:text-[#02121A] text-xs font-bold transition-colors disabled:opacity-60 cursor-pointer inline-flex items-center gap-1.5"
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>{isSaving ? 'Saving Contact...' : 'Confirm & Save Contact'}</span>

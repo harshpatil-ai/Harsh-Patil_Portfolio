@@ -1,6 +1,8 @@
 {
-  "name": "Harsh Pramod Patil — Corporate Professional Portfolio | DYPCOEI Incubation Centre",
-  "description": "Corporate Professional multi-page developer portfolio of Harsh Pramod Patil built under the DYPCOEI Incubation Centre Mentorship Program for my-profile.in.",
+  "name": "Harsh Pramod Patil — Developer Portfolio",
+  "description": "Interactive full-stack developer portfolio of Harsh Pramod Patil featuring real-time 3D visuals, multi-turn Gemini AI assistant, verified certificates, and project case studies.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

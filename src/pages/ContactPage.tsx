@@ -33,14 +33,14 @@ export const ContactPage: React.FC = () => {
         <WhatsAppCtaButton label="Chat on WhatsApp" size="md" />
       </PageHeaderBanner>
 
-      <section className="py-14 sm:py-16">
+      <section className="py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Column: Direct Corporate Contact Card */}
+            {/* Left Column: Direct Cosmic Contact Card */}
             <SectionReveal className="lg:col-span-5 space-y-6">
-              <div className="rounded-2xl bg-[#102A43] text-white p-7 sm:p-8 space-y-6 shadow-sm">
+              <div className="rounded-2xl bg-gradient-to-br from-[#061C26] to-[#0B2D3D] text-white border border-teal-400/25 p-7 sm:p-8 space-y-6 shadow-md">
                 <div>
-                  <p className="font-mono text-xs text-blue-300">
+                  <p className="font-mono text-xs text-teal-300">
                     Direct Channels
                   </p>
                   <h2 className="font-display text-2xl font-bold mt-1">
@@ -51,14 +51,14 @@ export const ContactPage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="space-y-4 pt-3 border-t border-white/15 text-sm">
+                <div className="space-y-4 pt-3 border-t border-teal-400/15 text-sm">
                   <a
                     href={`mailto:${HARSH_PROFILE.email}`}
-                    className="flex items-start gap-3 text-slate-100 hover:text-blue-200 transition-colors"
+                    className="flex items-start gap-3 text-slate-100 hover:text-teal-300 transition-colors"
                   >
-                    <Mail className="w-4 h-4 text-blue-300 shrink-0 mt-0.5" />
+                    <Mail className="w-4 h-4 text-teal-300 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-[11px] font-mono text-blue-200 uppercase tracking-wider">
+                      <p className="text-[11px] font-mono text-teal-300 uppercase tracking-wider">
                         Email
                       </p>
                       <p className="font-medium break-all">
@@ -69,11 +69,11 @@ export const ContactPage: React.FC = () => {
 
                   <a
                     href={`tel:${HARSH_PROFILE.phone.replace(/\s+/g, '')}`}
-                    className="flex items-start gap-3 text-slate-100 hover:text-blue-200 transition-colors"
+                    className="flex items-start gap-3 text-slate-100 hover:text-teal-300 transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-blue-300 shrink-0 mt-0.5" />
+                    <Phone className="w-4 h-4 text-teal-300 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-[11px] font-mono text-blue-200 uppercase tracking-wider">
+                      <p className="text-[11px] font-mono text-teal-300 uppercase tracking-wider">
                         Phone
                       </p>
                       <p className="font-medium tabular-nums">
@@ -83,9 +83,9 @@ export const ContactPage: React.FC = () => {
                   </a>
 
                   <div className="flex items-start gap-3 text-slate-100">
-                    <MapPin className="w-4 h-4 text-blue-300 shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-teal-300 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-[11px] font-mono text-blue-200 uppercase tracking-wider">
+                      <p className="text-[11px] font-mono text-teal-300 uppercase tracking-wider">
                         Location
                       </p>
                       <p className="font-medium">{HARSH_PROFILE.location}</p>
@@ -93,9 +93,9 @@ export const ContactPage: React.FC = () => {
                   </div>
 
                   <div className="flex items-start gap-3 text-slate-100">
-                    <Globe className="w-4 h-4 text-blue-300 shrink-0 mt-0.5" />
+                    <Globe className="w-4 h-4 text-teal-300 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-[11px] font-mono text-blue-200 uppercase tracking-wider">
+                      <p className="text-[11px] font-mono text-teal-300 uppercase tracking-wider">
                         Languages
                       </p>
                       <p className="font-medium">
@@ -106,8 +106,8 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 {/* Social & Messaging Profiles */}
-                <div className="pt-4 border-t border-white/15 space-y-3">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-blue-200">
+                <div className="pt-4 border-t border-teal-400/15 space-y-3">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-teal-300">
                     Verified Social Platforms
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -115,10 +115,10 @@ export const ContactPage: React.FC = () => {
                       href={HARSH_PROFILE.social.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-white/8 hover:bg-white/16 border border-white/12 text-xs font-semibold text-white transition-colors"
+                      className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white/8 hover:bg-teal-400/15 border border-teal-400/20 text-xs font-semibold text-white transition-colors"
                     >
                       <span className="inline-flex items-center gap-2">
-                        <LinkedInLogo className="w-4 h-4 text-blue-300" />
+                        <LinkedInLogo className="w-4 h-4 text-teal-300" />
                         <span>LinkedIn</span>
                       </span>
                       <ExternalLink className="w-3.5 h-3.5 opacity-75" />
@@ -128,7 +128,7 @@ export const ContactPage: React.FC = () => {
                       href={HARSH_PROFILE.social.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-white/8 hover:bg-white/16 border border-white/12 text-xs font-semibold text-white transition-colors"
+                      className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white/8 hover:bg-teal-400/15 border border-teal-400/20 text-xs font-semibold text-white transition-colors"
                     >
                       <span className="inline-flex items-center gap-2">
                         <GitHubLogo className="w-4 h-4 text-white" />
@@ -141,10 +141,10 @@ export const ContactPage: React.FC = () => {
                       href={HARSH_PROFILE.social.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-white/8 hover:bg-white/16 border border-white/12 text-xs font-semibold text-white transition-colors"
+                      className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white/8 hover:bg-teal-400/15 border border-teal-400/20 text-xs font-semibold text-white transition-colors"
                     >
                       <span className="inline-flex items-center gap-2">
-                        <InstagramLogo className="w-4 h-4 text-blue-200" />
+                        <InstagramLogo className="w-4 h-4 text-teal-200" />
                         <span>Instagram</span>
                       </span>
                       <ExternalLink className="w-3.5 h-3.5 opacity-75" />
@@ -162,15 +162,15 @@ export const ContactPage: React.FC = () => {
 
             {/* Right Column: Email Inquiry Form & Google Contacts Save */}
             <div className="lg:col-span-7 space-y-6">
-              <CorporateCard className="rounded-2xl bg-white border border-[#D9E2EC] p-6 sm:p-8 shadow-2xs space-y-4">
+              <CorporateCard className="rounded-2xl bg-white/90 dark:bg-[#061C26]/78 backdrop-blur-md border border-slate-200 dark:border-teal-400/20 p-6 sm:p-8 shadow-sm space-y-4">
                 <div>
-                  <p className="font-mono text-xs font-medium text-[#2563EB]">
+                  <p className="font-mono text-xs font-medium text-teal-600 dark:text-teal-300">
                     Email Inquiry
                   </p>
-                  <h2 className="font-display text-2xl font-bold text-[#102A43] mt-1">
+                  <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mt-1">
                     Send a Direct Message
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#486581] mt-1">
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
                     Draft an inquiry straight to {HARSH_PROFILE.email} or start an instant WhatsApp conversation.
                   </p>
                 </div>

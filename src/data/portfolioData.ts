@@ -292,6 +292,17 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
     fileType: 'pdf',
   },
   {
+    id: 'ecell-iitb-illuminate',
+    title: 'Illuminate Entrepreneurship Bootcamp',
+    issuer: 'E-Cell, IIT Bombay',
+    credentialDetail:
+      'Certificate of Appreciation · 19 Sep (DYPCOEI) · Participant ID: 38344316',
+    category: 'Professional & IP',
+    fileUrl: '/assets/aistudio/Harsh_Pramod_Patil_Participant_38344316.pdf',
+    downloadName: 'ECell_IIT_Bombay_Illuminate_Bootcamp_Harsh_Patil.pdf',
+    fileType: 'pdf',
+  },
+  {
     id: 'imarticus-cpp',
     title: 'C & C++ Programming',
     issuer: 'Imarticus Learning',

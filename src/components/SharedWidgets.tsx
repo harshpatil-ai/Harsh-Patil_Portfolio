@@ -31,7 +31,7 @@ import { SaveContactConfirmModal } from './Modals';
 import { PdfThumbnail } from './PdfCanvasViewer';
 import { WhatsAppLogo } from './TechIcons';
 
-/* 1. Corporate Circular Portrait Frame with Image Reveal + Orbital Animation + Fallback */
+/* 1. Pure Circular Portrait Frame with Glowing Concentric Teal Rings */
 export const CorporatePortraitFrame: React.FC<{
   size?: 'lg' | 'md';
 }> = ({ size = 'lg' }) => {
@@ -40,42 +40,40 @@ export const CorporatePortraitFrame: React.FC<{
 
   const dims =
     size === 'lg'
-      ? 'w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80'
-      : 'w-48 h-48 sm:w-56 sm:h-56';
+      ? 'w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64'
+      : 'w-44 h-44 sm:w-52 sm:h-52';
 
   return (
     <motion.div
       initial={prefersReduced ? false : { opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-      className="relative flex flex-col items-center justify-center p-4"
+      className="relative flex flex-col items-center justify-center p-6 sm:p-8"
     >
-      {/* Subtle animated circular orbital rings (zero rectangular boxes) */}
+      {/* Glowing concentric circular halo rings matching the cosmic hero frame */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-full border border-teal-500/20 dark:border-teal-400/25"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-3 rounded-full border border-teal-500/30 dark:border-teal-400/30"
+      />
       {!prefersReduced && (
-        <>
-          <motion.div
-            aria-hidden="true"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-            className="pointer-events-none absolute inset-0 rounded-full border border-dashed border-blue-400/35"
-          />
-          <motion.div
-            aria-hidden="true"
-            animate={{ rotate: -360 }}
-            transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
-            className="pointer-events-none absolute inset-2 rounded-full border border-white/15"
-          />
-        </>
+        <motion.div
+          aria-hidden="true"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
+          className="pointer-events-none absolute inset-1.5 rounded-full border border-dashed border-cyan-500/35 dark:border-cyan-300/35"
+        />
       )}
 
       <motion.div
-        animate={
-          prefersReduced ? undefined : { y: [0, -6, 0] }
-        }
+        animate={prefersReduced ? undefined : { y: [0, -5, 0] }}
         transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-        className={`${dims} relative rounded-full p-1.5 bg-gradient-to-br from-[#2563EB] via-blue-200 to-[#102A43] shadow-[0_22px_50px_-14px_rgba(11,31,51,0.38)]`}
+        className={`${dims} relative rounded-full p-1 bg-gradient-to-br from-[#2DD4BF] via-[#06B6D4] to-[#0D9488] shadow-[0_0_50px_-10px_rgba(20,184,166,0.6)]`}
       >
-        <div className="relative w-full h-full rounded-full overflow-hidden bg-white ring-2 ring-white">
+        <div className="relative w-full h-full rounded-full overflow-hidden bg-white ring-2 ring-white/90 dark:ring-[#061C26]">
           {!imgError ? (
             <img
               src={HARSH_PROFILE.profilePhotoUrl}
@@ -85,14 +83,14 @@ export const CorporatePortraitFrame: React.FC<{
               className="w-full h-full object-cover object-center scale-[1.24]"
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#102A43] to-[#0B1F33] text-white p-6 text-center">
-              <span className="w-16 h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center font-display text-2xl font-bold">
+            <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#061C26] to-[#020B12] text-white p-6 text-center">
+              <span className="w-16 h-16 rounded-full bg-teal-400/15 border border-teal-400/30 flex items-center justify-center font-display text-2xl font-bold text-teal-200">
                 {HARSH_PROFILE.initials}
               </span>
               <p className="mt-3 font-display text-sm font-bold">
                 {HARSH_PROFILE.fullName}
               </p>
-              <p className="text-xs text-blue-200 mt-0.5">
+              <p className="text-xs text-teal-300 mt-0.5">
                 {HARSH_PROFILE.role}
               </p>
             </div>
@@ -112,7 +110,7 @@ export const ProjectMediaFrame: React.FC<{
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-xl border border-[#D9E2EC] bg-[#F4F7FA] ${className}`}
+      className={`relative w-full overflow-hidden rounded-xl border border-slate-200 dark:border-teal-400/15 bg-slate-100 dark:bg-[#04141C] ${className}`}
     >
       {!failed ? (
         <img
@@ -123,11 +121,13 @@ export const ProjectMediaFrame: React.FC<{
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
       ) : (
-        <div className="w-full h-full bg-gradient-to-br from-[#102A43] to-[#1E3A5F] text-white p-5 flex flex-col justify-between">
-          <FolderGit2 className="w-6 h-6 text-blue-300" />
+        <div className="w-full h-full bg-gradient-to-br from-[#061C26] to-[#0B2E3C] text-white p-5 flex flex-col justify-between">
+          <FolderGit2 className="w-6 h-6 text-teal-300" />
           <div>
-            <p className="font-mono text-[11px] text-blue-200">{project.status}</p>
-            <p className="font-display text-base font-bold mt-0.5">{project.title}</p>
+            <p className="font-mono text-[11px] text-teal-200">{project.status}</p>
+            <p className="font-display text-base font-bold mt-0.5">
+              {project.title}
+            </p>
           </div>
         </div>
       )}
@@ -135,22 +135,22 @@ export const ProjectMediaFrame: React.FC<{
   );
 };
 
-/* 3. Corporate Resume Download & Live Preview Banner */
+/* 3. Resume Download & Live Preview Banner */
 export const ResumeDownloadBanner: React.FC<{
   onOpenPreview: () => void;
 }> = ({ onOpenPreview }) => {
   return (
-    <div className="rounded-2xl bg-white border border-[#D9E2EC] shadow-xs p-6 sm:p-8 lg:p-10">
+    <div className="rounded-2xl bg-white/90 dark:bg-[#061C26]/80 backdrop-blur-md border border-slate-200 dark:border-teal-400/20 shadow-xs p-6 sm:p-8 lg:p-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7 space-y-4">
-          <p className="font-mono text-xs font-medium text-[#2563EB] inline-flex items-center gap-1.5">
+          <p className="font-mono text-xs font-medium text-teal-700 dark:text-teal-300 inline-flex items-center gap-1.5">
             <FileText className="w-4 h-4 shrink-0" />
             <span>Curriculum Vitae · {HARSH_PROFILE.resumeFilename}</span>
           </p>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102A43]">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
             {HARSH_PROFILE.fullName} — Resume
           </h2>
-          <p className="text-sm sm:text-base text-[#334E68] leading-relaxed max-w-xl">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
             Download the formatted PDF resume for technical screening or inspect the complete document inline. Covers academic standing, full-stack projects, internships, and verified certifications.
           </p>
 
@@ -158,7 +158,7 @@ export const ResumeDownloadBanner: React.FC<{
             <a
               href={`${HARSH_PROFILE.resumeUrl}?download=1`}
               download={HARSH_PROFILE.resumeFilename}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 dark:bg-[#14B8A6] dark:hover:bg-[#0D9488] text-white dark:text-[#02121A] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
             >
               <Download className="w-4 h-4 shrink-0" />
               <span>Download Resume</span>
@@ -167,9 +167,9 @@ export const ResumeDownloadBanner: React.FC<{
             <button
               type="button"
               onClick={onOpenPreview}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#CBD5E1] bg-white hover:bg-[#F4F7FA] text-[#102A43] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-teal-400/25 bg-white dark:bg-[#03121A] hover:bg-slate-50 dark:hover:bg-teal-400/10 text-slate-900 dark:text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
             >
-              <Eye className="w-4 h-4 shrink-0 text-[#2563EB]" />
+              <Eye className="w-4 h-4 shrink-0 text-teal-600 dark:text-teal-300" />
               <span>Preview Resume</span>
             </button>
           </div>
@@ -179,28 +179,28 @@ export const ResumeDownloadBanner: React.FC<{
           <button
             type="button"
             onClick={onOpenPreview}
-            className="group relative h-52 rounded-xl border border-[#D9E2EC] overflow-hidden bg-[#F4F7FA] text-left cursor-pointer"
+            className="group relative h-52 rounded-xl border border-slate-200 dark:border-teal-400/20 overflow-hidden bg-slate-100 dark:bg-[#03121A] text-left cursor-pointer"
           >
             <PdfThumbnail
               url={HARSH_PROFILE.resumeUrl}
               title={HARSH_PROFILE.resumeFilename}
             />
-            <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#0B1F33]/90 via-[#0B1F33]/55 to-transparent text-white flex items-center justify-between text-xs">
+            <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#020B12]/90 via-[#020B12]/55 to-transparent text-white flex items-center justify-between text-xs">
               <span className="font-semibold">Click to expand full CV</span>
-              <Eye className="w-4 h-4 text-blue-200 group-hover:scale-110 transition-transform" />
+              <Eye className="w-4 h-4 text-teal-300 group-hover:scale-110 transition-transform" />
             </div>
           </button>
 
-          <div className="rounded-xl bg-[#F4F7FA] border border-[#D9E2EC] p-4 space-y-2 text-xs">
+          <div className="rounded-xl bg-slate-50 dark:bg-[#03121A] border border-slate-200 dark:border-teal-400/15 p-4 space-y-2 text-xs">
             <div className="flex justify-between gap-3">
-              <span className="text-[#486581]">Degree</span>
-              <span className="font-semibold text-[#102A43] text-right">
+              <span className="text-slate-500 dark:text-slate-400">Degree</span>
+              <span className="font-semibold text-slate-900 dark:text-white text-right">
                 {EDUCATION_DATA.degree}
               </span>
             </div>
             <div className="flex justify-between gap-3">
-              <span className="text-[#486581]">Standing</span>
-              <span className="font-semibold text-[#102A43] tabular-nums text-right">
+              <span className="text-slate-500 dark:text-slate-400">Standing</span>
+              <span className="font-semibold text-slate-900 dark:text-teal-200 tabular-nums text-right">
                 {EDUCATION_DATA.cgpa} CGPA · {EDUCATION_DATA.sgpa} SGPA
               </span>
             </div>
@@ -211,7 +211,7 @@ export const ResumeDownloadBanner: React.FC<{
   );
 };
 
-/* 4. Corporate Direct Email Inquiry Form */
+/* 4. Direct Email Inquiry Form */
 export const SendMessageForm: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -232,9 +232,9 @@ export const SendMessageForm: React.FC = () => {
   };
 
   const inputClass =
-    'w-full px-4 py-2.5 rounded-lg bg-[#F4F7FA] border border-[#CBD5E1] text-sm text-[#102A43] placeholder:text-[#627D98] focus:border-[#2563EB] focus:bg-white outline-none transition-colors';
+    'w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#03121A] border border-slate-300 dark:border-teal-400/20 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:border-teal-500 dark:focus:border-teal-300 outline-none transition-colors';
   const labelClass =
-    'block text-xs font-semibold text-[#334E68] mb-1.5';
+    'block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5';
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -305,8 +305,8 @@ export const SendMessageForm: React.FC = () => {
       </div>
 
       {submitted && (
-        <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs text-emerald-900 flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" />
+        <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/35 px-4 py-3 text-xs text-emerald-900 dark:text-emerald-200 flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
           <span>
             Email draft opened for {HARSH_PROFILE.email}. You can also reach out directly via WhatsApp.
           </span>
@@ -316,7 +316,7 @@ export const SendMessageForm: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
         <button
           type="submit"
-          className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+          className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 dark:bg-[#14B8A6] dark:hover:bg-[#0D9488] text-white dark:text-[#02121A] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
         >
           <Send className="w-4 h-4 shrink-0" />
           <span>Send Email Inquiry</span>
@@ -326,9 +326,9 @@ export const SendMessageForm: React.FC = () => {
           href={HARSH_PROFILE.social.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#102A43] hover:bg-[#0B1F33] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+          className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 dark:bg-[#03121A] hover:bg-slate-800 dark:hover:bg-teal-400/10 text-white border border-slate-700 dark:border-teal-400/25 text-xs font-semibold transition-colors whitespace-nowrap"
         >
-          <Calendar className="w-4 h-4 shrink-0" />
+          <Calendar className="w-4 h-4 shrink-0 text-teal-400" />
           <span>Connect on WhatsApp</span>
         </a>
       </div>
@@ -336,7 +336,7 @@ export const SendMessageForm: React.FC = () => {
   );
 };
 
-/* 5. Google Contacts OAuth Panel (Preserved from original codebase) */
+/* 5. Google Contacts OAuth Panel */
 export const GoogleContactsPanel: React.FC = () => {
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
@@ -420,17 +420,17 @@ export const GoogleContactsPanel: React.FC = () => {
   };
 
   return (
-    <div className="rounded-2xl border border-[#D9E2EC] bg-white p-6 shadow-xs">
+    <div className="rounded-2xl border border-slate-200 dark:border-teal-400/20 bg-white/90 dark:bg-[#061C26]/80 backdrop-blur-md p-6 shadow-xs">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-lg">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB]">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300">
             <ShieldCheck className="w-4 h-4 shrink-0" />
             <span>Google Contacts Integration</span>
           </div>
-          <h3 className="font-display text-lg font-bold text-[#102A43] mt-1">
+          <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white mt-1">
             Save Harsh’s Details to Google Contacts
           </h3>
-          <p className="text-xs text-[#486581] mt-1 leading-relaxed">
+          <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
             Sign in with Google to add Harsh Pramod Patil ({HARSH_PROFILE.phone}) into your address book after confirmation.
           </p>
         </div>
@@ -474,7 +474,7 @@ export const GoogleContactsPanel: React.FC = () => {
             <button
               type="button"
               onClick={() => setConfirmSaveOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 dark:bg-[#14B8A6] dark:text-[#02121A] text-white text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
             >
               <UserPlus className="w-4 h-4" />
               <span>Save Harsh to Contacts</span>
@@ -482,7 +482,7 @@ export const GoogleContactsPanel: React.FC = () => {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#CBD5E1] text-xs font-semibold text-[#334E68] hover:bg-[#F4F7FA] transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 dark:border-teal-400/20 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-teal-400/10 transition-colors whitespace-nowrap cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
@@ -492,20 +492,20 @@ export const GoogleContactsPanel: React.FC = () => {
       </div>
 
       {statusMessage && (
-        <div className="mt-4 rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-xs text-emerald-900 font-medium">
+        <div className="mt-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/35 px-4 py-2.5 text-xs text-emerald-900 dark:text-emerald-200 font-medium">
           {statusMessage}
         </div>
       )}
 
       {errorMessage && (
-        <div className="mt-4 rounded-lg bg-red-50 border border-red-200 px-4 py-2.5 text-xs text-red-800 font-medium">
+        <div className="mt-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-500/35 px-4 py-2.5 text-xs text-red-800 dark:text-red-200 font-medium">
           {errorMessage}
         </div>
       )}
 
       {accessToken && (
-        <div className="mt-4 pt-4 border-t border-[#E2E8F0]">
-          <div className="flex items-center justify-between text-xs text-[#486581] mb-2.5">
+        <div className="mt-4 pt-4 border-t border-slate-200 dark:border-teal-400/15">
+          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300 mb-2.5">
             <span className="inline-flex items-center gap-1.5 font-medium">
               <Users className="w-3.5 h-3.5" />
               <span>Connected as {signedInEmail}</span>
@@ -517,11 +517,11 @@ export const GoogleContactsPanel: React.FC = () => {
               {contacts.slice(0, 6).map((person) => (
                 <div
                   key={person.resourceName}
-                  className="rounded-lg px-3 py-2 text-xs border border-[#D9E2EC] bg-[#F4F7FA] text-[#102A43] truncate"
+                  className="rounded-lg px-3 py-2 text-xs border border-slate-200 dark:border-teal-400/15 bg-slate-50 dark:bg-[#03121A] text-slate-900 dark:text-white truncate"
                 >
                   <p className="font-semibold truncate">{person.displayName}</p>
                   {person.email && (
-                    <p className="text-[11px] text-[#486581] truncate">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                       {person.email}
                     </p>
                   )}
@@ -560,7 +560,7 @@ export const WhatsAppCtaButton: React.FC<{
       href={HARSH_PROFILE.social.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white font-semibold shadow-2xs transition-colors whitespace-nowrap shrink-0 ${sizeClass} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-2xs transition-colors whitespace-nowrap shrink-0 ${sizeClass} ${className}`}
     >
       <WhatsAppLogo className="w-4 h-4 shrink-0" />
       <span>{label}</span>
